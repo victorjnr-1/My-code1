@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - Block Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7f7f7;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 15px 20px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Logo Section */
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ff6347;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .logo:hover {
+      color: #ff4500;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: #fff;
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    /* Navigation Links */
+    nav ul {
+      display: flex;
+      list-style: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 20px;
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: color 0.3s ease, transform 0.3s ease, text-decoration 0.3s ease;
+      position: relative;
+    }
+
+    /* Hover Effects */
+    nav ul li a:hover {
+      color: #ff6347;
+      transform: translateY(-2px);
+    }
+
+    /* Underline Animation */
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #ff6347;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section (Shop Page) */
+    .hero-section {
+      background: url('shop-hero.jpg') no-repeat center center/cover;
+      padding: 100px 20px;
+      color: orangered;
+      text-align: center;
+      position: relative;
+      background-color: slategray;
+    }
+
+    .hero-section h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-section p {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .product-item {
+      background: linear-gradient(145deg, #ff7e5f, #feb47b); /* Gradient background for all product items */
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1), 0 5px 5px rgba(0, 0, 0, 0.05); /* Softer shadow */
+      border-radius: 15px; /* More rounded corners */
+      padding: 25px;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+      width: 250px;
+      margin: 20px;
+    }
+
+    .product-item:hover {
+      transform: translateY(-8px); /* Smooth hover effect */
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.05); /* Stronger shadow on hover */
+    }
+
+    .product-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .product-item img:hover {
+      transform: scale(1.05); /* Slight zoom effect on hover */
+    }
+
+    .product-item h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff; /* White color to contrast with the gradient */
+      margin: 15px 0;
+    }
+
+    .product-item p {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 15px;
+      opacity: 0.8; /* Slight transparency for a softer look */
+    }
+
+    .product-item .price {
+      font-size: 1.6rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2); /* Subtle shadow for text */
+    }
+
+    .product-item .add-to-cart {
+      background-color: #ff6347;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: background-color 0.3s, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-item .add-to-cart:hover {
+      background-color: #ff4500;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 15px rgba(255, 99, 71, 0.5); /* Add shadow for hover effect */
+    }
+
+    /* Cart Section */
+    .cart-section {
+      padding: 60px 20px;
+      background-color: #f2f2f2;
+    }
+
+    .cart-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cart-container h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+
+    .cart-table th, .cart-table td {
+      padding: 15px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    .cart-table th {
+      background-color: #333;
+      color: white;
+    }
+
+    .cart-table td {
+      color: #555;
+    }
+
+    .cart-table .remove-item {
+      color: #ff6347;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none; /* Hide regular menu on small screens */
+        flex-direction: column;
+        width: 100%;
+      }
+
+      nav ul li {
+        text-align: center;
+        margin: 15px 0;
+      }
+
+      nav ul li a {
+        font-size: 1.5rem;
+        padding: 10px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="index.html" class="logo">BlockShop</a>
+    <!-- Hamburger Menu -->
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <ul id="navLinks">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <h1>Shop Our Premium Blocks</h1>
+    <p>Discover the best blocks for your construction needs at unbeatable prices.</p>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid">
+    <!-- Product Item 1 -->
+    <div class="product-item">
+      <img src="5 inches solid.jpg" alt="Block 1">
+      <h3>5&#8221;Solid Blocks</h3>
+      <p>High-quality concrete block for your building projects.</p>
+      <div class="price">$50.00</div>
+      <a href="#" class="add-to-cart" onclick="addToCart('Premium Block 1', 50)">Add to Cart</a>
+    </div>
+
+    <!-- Product Item 2 -->
+    <div class="product-item">
+      <img src="5 inches hollow.jpg" alt="Block 2">
+      <h3>5&#8221;Hollow Blocks</h3>
+      <p>Durable and reliable, perfect for any construction.</p>
+      <div class="price">$60.00</div>
+      <a href="#" class="add-to-cart" onclick="addToCart('Premium Block 2', 60)">Add to Cart</a>
+    </div>
+
+    <!-- Product Item 3 -->
+    <div class="product-item">
+      <img src="6 inches solid.jpg" alt="Block 3">
+      <h3>6&#8221;Solid Blocks  </h3>
+      <p>Top-notch quality blocks, ideal for large-scale projects.</p>
+      <div class="price">$75.00</div>
+      <a href="#" class="add-to-cart" onclick="addToCart('Premium Block 3', 75)">Add to Cart</a>
+    </div>
+
+    <!-- Product Item 4 -->
+    <div class="product-item">
+      <img src="6 inches hollow.jpg" alt="Block 4">
+      <h3>6&#8221;Hollow Blocks</h3>
+      <p>Top-notch quality blocks, ideal for large-scale projects.</p>
+      <div class="price">$40.00</div>
+      <a href="#" class="add-to-cart" onclick="addToCart('Premium Block 4', 40)">Add to Cart</a>
+    </div>
+  </div>
+
+  <!-- Cart Section -->
+  <div class="cart-section">
+    <div class="cart-container">
+      <h2>Your Cart</h2>
+      <table class="cart-table" id="cartTable">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Cart items will be displayed here -->
+        </tbody>
+      </table>
+      <div>
+        <strong>Total: $<span id="totalPrice">0.00</span></strong>
+      </div>
+      <a href="billing.html" class="add-to-cart">Proceed to Checkout</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Block Shop | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Hamburger Menu Toggle (for small screens)
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+
+    // JavaScript to handle cart functionality
+    let cart = JSON.parse(localStorage.getItem('cart')) || []; // Load cart from localStorage
+    let totalPrice = cart.reduce((total, item) => total + item.price, 0); // Calculate initial total
+
+    // Function to add item to cart
+    function addToCart(product, price) {
+      cart.push({ product, price });
+      totalPrice += price;
+      localStorage.setItem('cart', JSON.stringify(cart)); // Save cart to localStorage
+      updateCart();
+    }
+
+    // Function to update the cart table and total price
+    function updateCart() {
+      const cartTable = document.getElementById('cartTable').getElementsByTagName('tbody')[0];
+      cartTable.innerHTML = ''; // Clear the table first
+      cart.forEach((item, index) => {
+        const row = cartTable.insertRow();
+        row.insertCell(0).textContent = item.product;
+        row.insertCell(1).textContent = `$${item.price.toFixed(2)}`;
+        const removeCell = row.insertCell(2);
+        removeCell.innerHTML = `<span class="remove-item" onclick="removeItem(${index})">Remove</span>`;
+      });
+      document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+    }
+
+    // Function to remove item from cart
+    function removeItem(index) {
+      totalPrice -= cart[index].price;
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart)); // Save updated cart to localStorage
+      updateCart();
+    }
+
+    // Initialize cart view on page load
+    updateCart();
+  </script>
+
+</body>
+</html>

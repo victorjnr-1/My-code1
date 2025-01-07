@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - Block Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    
+    <!-- Include intl-tel-input CSS and JS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+
+    <!-- PayPal SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&components=buttons&currency=USD"></script>
+
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            background: #333;
+            padding: 15px 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ff6347;
+            transform: translateY(-2px);
+        }
+
+        /* Billing Section */
+        .billing-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .billing-container h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .billing-container label {
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .billing-container input,
+        .billing-container select,
+        .billing-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            color: #333;
+            box-sizing: border-box;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .billing-container input:focus,
+        .billing-container select:focus,
+        .billing-container textarea:focus {
+            border-color: #ff6347;
+            box-shadow: 0 0 10px rgba(255, 99, 71, 0.5);
+        }
+
+        .billing-container .form-group {
+            margin-bottom: 25px;
+        }
+
+        .billing-container .submit-btn {
+            background-color: #ff6347;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+            width: 100%;
+            transition: background-color 0.3s, transform 0.3s ease;
+        }
+
+        .billing-container .submit-btn:hover {
+            background-color: #ff4500;
+            transform: translateY(-4px);
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9rem;
+            margin-top: -15px;
+        }
+
+        /* Cart Review Section */
+        .cart-review {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-review h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .cart-review table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-review table th,
+        .cart-review table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .cart-review table th {
+            background-color: #ff6347;
+            color: white;
+        }
+
+        .cart-review .total {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            text-align: right;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .billing-container {
+                padding: 20px;
+            }
+            .billing-container input,
+            .billing-container select,
+            .billing-container textarea {
+                padding: 10px;
+            }
+            .billing-container .submit-btn {
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html" class="nav-link">Shop</a></li>
+            <li><a href="about-us.html" class="nav-link">About Us</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Cart Review Section -->
+    <div class="cart-review">
+        <h3>Review Your Cart</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody id="cart-items">
+                <!-- Cart items will be dynamically inserted here -->
+                <tr>
+                    <td>Product 1</td>
+                    <td>2</td>
+                    <td>$50.00</td>
+                </tr>
+                <tr>
+                    <td>Product 2</td>
+                    <td>1</td>
+                    <td>$30.00</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="total">Total: $130.00</p>
+    </div>
+
+    <!-- Billing Section -->
+    <div class="billing-container">
+        <h2>Billing Information</h2>
+        <form action="confirm-order.html" method="post" id="billing-form" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                <div class="error" id="fullNameError"></div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                <div class="error" id="emailError"></div>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                <div class="error" id="phoneError"></div>
+            </div>
+            <div class="form-group">
+                <label for="address">Shipping Address</label>
+                <textarea id="address" name="address" placeholder="Enter your address" required></textarea>
+                <div class="error" id="addressError"></div>
+            </div>
+
+            <!-- Payment Information -->
+            <div class="form-group">
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" name="paymentMethod" onchange="togglePaymentFields()" required>
+                    <option value="" disabled selected>Select Payment Method</option>
+                    <option value="creditCard">Credit Card</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="bankTransfer">Bank Transfer</option>
+                    <option value="MoMoTransfer">Mobile Money Transfer</option>
+                </select>
+            </div>
+
+            <!-- Credit Card Fields -->
+            <div id="creditCardFields" class="payment-method" style="display:none;">
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" name="cardNumber" placeholder="Enter your card number" required>
+                    <div class="error" id="cardNumberError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date</label>
+                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                    <div class="error" id="expiryDateError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" name="cvv" placeholder="Enter your card CVV" required>
+                    <div class="error" id="cvvError"></div>
+                </div>
+            </div>
+
+            <!-- PayPal Integration (Hidden by default) -->
+            <div id="paypalButtonContainer" class="payment-method" style="display:none;">
+                <div id="paypal-button-container"></div>
+            </div>
+
+            <!-- Bank Transfer Fields -->
+            <div id="bankTransferFields" class="payment-method" style="display:none;">
+                <p>Please transfer the total amount to the following bank account:</p>
+                <p>Bank Name: ABC Bank</p>
+                <p>Account Number: 123456789</p>
+            </div>
+
+            <!-- Mobile Money Transfer Fields -->
+            <div id="MoMoTransferFields" class="payment-method" style="display:none;">
+              <p><strong>FOR LOCAL RESIDENCE ONLY</strong></p>
+              <p>Please transfer the total amount to the Mobile Money Wallet</p>
+              <p>Service Provider: MTN</p>
+              <p>Account Number: 0243340300</p>
+            </div>
+
+            <button type="submit" class="submit-btn">Complete Order</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2021 Victory Blocks | All rights reserved.</p>
+    </footer>
+
+    <!-- PayPal Button Script -->
+    <script>
+        // Initialize PayPal buttons dynamically when selected
+        function setupPaypalButton() {
+            paypal.Buttons({
+                createOrder: function(data, actions) {
+                    return actions.order.create({
+                        purchase_units: [{
+                            amount: {
+                                value: '100.00' // Replace with dynamic total amount
+                            }
+                        }]
+                    });
+                },
+                onApprove: function(data, actions) {
+                    return actions.order.capture().then(function(details) {
+                        alert('Payment completed by ' + details.payer.name.given_name);
+                        // Redirect or show success message here
+                    });
+                }
+            }).render('#paypal-button-container');
+        }
+
+        // Toggle Payment Method Fields
+        function togglePaymentFields() {
+            var paymentMethod = document.getElementById('paymentMethod').value;
+            document.getElementById('creditCardFields').style.display = paymentMethod === 'creditCard' ? 'block' : 'none';
+            document.getElementById('paypalButtonContainer').style.display = paymentMethod === 'paypal' ? 'block' : 'none';
+            document.getElementById('bankTransferFields').style.display = paymentMethod === 'bankTransfer' ? 'block' : 'none';
+            document.getElementById('MoMoTransferFields').style.display = paymentMethod === 'MoMOTransfer' ? 'block' : 'none';
+            if (paymentMethod === 'paypal') {
+                setupPaypalButton();
+            }
+        }
+
+        // Initialize Phone Number Input with intl-tel-input
+        const phoneInput = document.getElementById('phone');
+        const iti = window.intlTelInput(phoneInput, {
+            separateDialCode: true,
+            initialCountry: "auto",
+            geoIpLookup: function(callback) {
+                fetch('https://ipinfo.io?token=YOUR_API_KEY')
+                    .then(response => response.json())
+                    .then(data => callback(data.country))
+                    .catch(() => callback("US"));
+            },
+            utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
+        });
+
+        // Validate Form before submission
+        function validateForm() {
+            let valid = true;
+
+            // Validate Full Name
+            const fullName = document.getElementById('fullName').value;
+            if (fullName.trim() === "") {
+                document.getElementById('fullNameError').textContent = "Full name is required.";
+                document.getElementById('fullName').classList.add('error-field');
+                valid = false;
+            } else {
+                document.getElementById('fullNameError').textContent = "";
+                document.getElementById('fullName').classList.remove('error-field');
+            }
+
+            // Validate Email
+            const email = document.getElementById('email').value;
+            const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            if (!emailPattern.test(email)) {
+                document.getElementById('emailError').textContent = "Please enter a valid email address.";
+                document.getElementById('email').classList.add('error-field');
+                valid = false;
+            } else {
+                document.getElementById('emailError').textContent = "";
+                document.getElementById('email').classList.remove('error-field');
+            }
+
+            // Validate Phone Number using intl-tel-input
+            const phoneNumber = iti.getNumber();
+            if (!iti.isValidNumber()) {
+                document.getElementById('phoneError').textContent = "Please enter a valid phone number.";
+                phoneInput.classList.add('error-field');
+                valid = false;
+            } else {
+                document.getElementById('phoneError').textContent = "";
+                phoneInput.classList.remove('error-field');
+            }
+
+            // Validate Address
+            const address = document.getElementById('address').value;
+            if (address.trim() === "") {
+                document.getElementById('addressError').textContent = "Shipping address is required.";
+                document.getElementById('address').classList.add('error-field');
+                valid = false;
+            } else {
+                document.getElementById('addressError').textContent = "";
+                document.getElementById('address').classList.remove('error-field');
+            }
+
+            return valid;
+        }
+    </script>
+
+</body>
+
+</html>

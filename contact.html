@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Block Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 15px 20px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Logo Section */
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ff6347;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .logo:hover {
+      color: #ff4500;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: #fff;
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      list-style: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 20px;
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Hover Effects */
+        nav ul li a:hover {
+      color: #ff6347;
+      transform: translateY(-2px);
+    }
+
+    /* Underline Animation */
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #ff6347;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section (Contact Us) */
+    .hero-section {
+      background: url('contact-hero.jpg') no-repeat center center/cover;
+      padding: 100px 20px;
+      color: black;
+      text-align: center;
+      position: relative;
+      background-color: lightgray;
+    }
+
+    .hero-section h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-section p {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    /* Contact Form Section */
+    .contact-form-section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .contact-form-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .contact-form-section form {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-form-section input,
+    .contact-form-section textarea {
+      padding: 12px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .contact-form-section input[type="submit"] {
+      background-color: #ff6347;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s ease;
+      border-radius: 50px;
+    }
+
+    .contact-form-section input[type="submit"]:hover {
+      background-color: #ff4500;
+      transform: translateY(-4px);
+    }
+
+    /* Contact Info Section */
+    .contact-info-section {
+      background-color: #f2f2f2;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .contact-info-section h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .contact-info-section p {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .contact-info-section .cta-btn {
+      background-color: #ff6347;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background-color 0.3s, transform 0.3s ease;
+    }
+
+    .contact-info-section .cta-btn:hover {
+      background-color: #ff4500;
+      transform: translateY(-4px);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-section p {
+        font-size: 1.2rem;
+      }
+
+      .contact-form-section h2 {
+        font-size: 2rem;
+      }
+
+      .contact-form-section form {
+        width: 90%;
+      }
+
+      .contact-info-section h3 {
+        font-size: 1.8rem;
+      }
+
+      .contact-info-section p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="index.html" class="logo">BlockShop</a>
+    <!-- Hamburger Menu -->
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <ul id="navLinks">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you! Feel free to reach out with any questions or inquiries.</p>
+  </div>
+
+  <!-- Contact Form Section -->
+  <div class="contact-form-section">
+    <h2>Get in Touch</h2>
+    <form action="#" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
+      <input type="submit" value="Send Message">
+    </form>
+  </div>
+
+  <!-- Contact Info Section -->
+  <div class="contact-info-section">
+    <h3>Our Contact Information</h3>
+    <p><strong>Address:</strong> Gbetsile Pure Oil St, Tema, Ghana</p>
+    <p><strong>Phone:</strong> +233 243340300 / +233 262340300</p>
+    <p><strong>Email:</strong> info@blockshop.com</p>
+    <a href="mailto:info@blockshop.com" class="cta-btn">Email Us Directly</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2021 Victory Blocks | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

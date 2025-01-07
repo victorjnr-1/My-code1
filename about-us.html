@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Block Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: rgba(0, 0, 0, 0.9);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background-color 0.3s ease;
+    }
+
+    nav.scrolled {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      list-style: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 20px;
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff6347;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    header {
+      background: url('https://via.placeholder.com/1600x600?text=Block+Shop') no-repeat center center/cover;
+      padding: 120px 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+      background-color: #ff7f50;
+      border-bottom: 5px solid #ff6347;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    header p {
+      font-size: 1.6rem;
+      font-weight: 300;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* About Us Section */
+    #about-us {
+      padding: 60px 20px;
+      text-align: center;
+      background-color: #fff;
+      max-width: 1100px;
+      margin: 50px auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #about-us:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    #about-us h2 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: #ff6347;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    #about-us p {
+      font-size: 1.2rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .cta-btn {
+      background-color: #4CAF50; /* New button color */
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 15px 30px;
+      border-radius: 50px;
+      transition: background-color 0.3s, transform 0.3s ease;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover {
+      background-color: #45a049; /* Darker green on hover */
+      transform: translateY(-4px);
+    }
+
+    /* Team Section */
+    #team {
+      background-color: #f9f9f9;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #team h2 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: #ff6347;
+    }
+
+    .team-member {
+      display: inline-block;
+      width: 30%;
+      margin: 20px;
+      text-align: center;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .team-member img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      object-fit: cover;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .team-member h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .team-member p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      nav ul li {
+        display: block;
+        margin: 10px 0;
+      }
+
+      #about-us h2 {
+        font-size: 2.5rem;
+      }
+
+      #about-us p {
+        font-size: 1rem;
+      }
+
+      .team-member {
+        width: 80%;
+        margin: 20px 0;
+      }
+
+      .team-member img {
+        width: 100px;
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav id="navbar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header>
+    <h1>About Us</h1>
+    <p>Learn more about our journey and what drives us</p>
+  </header>
+
+  <!-- About Us Section -->
+  <section id="about-us">
+    <h2>Our Mission</h2>
+    <p>At Block Shop, we are dedicated to providing premium blocks for all your construction needs. With years of experience and a commitment to excellence, we deliver products that stand the test of time. Our blocks are made to ensure the highest level of durability and reliability, contributing to the growth of cities and infrastructures globally.</p>
+    <p>We believe in sustainable construction, using only the highest quality materials to ensure the longevity and environmental responsibility of every project.</p>
+    <a href="contact.html" class="cta-btn">Get In Touch</a>
+  </section>
+
+  <!-- Our Team Section -->
+  <section id="team">
+    <h2>Meet Our Team</h2>
+    <div class="team-member">
+      <img src="https://via.placeholder.com/120" alt="John Doe">
+      <h3>John Doe</h3>
+      <p>Founder & CEO</p>
+      <p>With over 20 years in the industry, John leads our mission to deliver the best blocks for construction projects worldwide.</p>
+    </div>
+    <div class="team-member">
+      <img src="https://via.placeholder.com/120" alt="Jane Smith">
+      <h3>Jane Smith</h3>
+      <p>Product Manager</p>
+      <p>Jane ensures that every block we manufacture meets the highest quality standards and performs optimally in all environments.</p>
+    </div>
+    <div class="team-member">
+      <img src="https://via.placeholder.com/120" alt="Robert Brown">
+      <h3>Robert Brown</h3>
+      <p>Marketing Director</p>
+      <p>Robert is responsible for our brand's visibility, helping the world recognize the quality and reliability of our blocks.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Block Shop | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Change Navbar on Scroll
+    window.onscroll = function() {toggleNavbar()};
+
+    function toggleNavbar() {
+      const navbar = document.getElementById('navbar');
+      if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }
+  </script>
+
+</body>
+</html>

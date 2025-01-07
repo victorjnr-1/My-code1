@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - Block Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header (Navbar) */
+    nav {
+      background-color: #333;
+      padding: 15px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      display: inline-block;
+      margin: 0 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff6347;
+    }
+
+    /* Blog Section */
+    #blog {
+      padding: 60px 20px;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    #blog h2 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 40px;
+      color: #ff6347;
+    }
+
+    .blog-posts {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .blog-post {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .blog-post:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .blog-post h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .blog-post p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .read-more {
+      font-size: 1rem;
+      color: #ff7f50;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      nav ul li {
+        display: block;
+        margin: 10px 0;
+      }
+
+      #blog h2 {
+        font-size: 2rem;
+      }
+
+      .blog-post {
+        padding: 15px;
+      }
+
+      .blog-post h3 {
+        font-size: 1.6rem;
+      }
+
+      .blog-post p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav id="navbar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+  </nav>
+
+  <!-- Blog Section -->
+  <section id="blog">
+    <h2>Our Latest Blog Posts</h2>
+    <div class="blog-posts">
+      <div class="blog-post">
+        <h3>Why Quality Blocks Matter</h3>
+        <p>Learn about the importance of using high-quality blocks for construction projects and how they affect the durability of structures.</p>
+        <a href="read-more.html" class="read-more">Read More</a>
+      </div>
+      <div class="blog-post">
+        <h3>How to Choose the Right Block for Your Project</h3>
+        <p>Choosing the right block depends on the type of project you're working on. Here's a guide to help you make the right choice.</p>
+        <a href="read-more.html" class="read-more">Read More</a>
+      </div>
+      <div class="blog-post">
+        <h3>Top Construction Trends in 2024</h3>
+        <p>Discover the latest trends in construction for 2024, including eco-friendly materials, automation, and more.</p>
+        <a href="read-more.html" class="read-more">Read More</a>
+      </div>
+      <div class="blog-post">
+        <h3>How Block Quality Impacts Project Costs</h3>
+        <p>Learn how the quality of blocks can affect both short-term and long-term costs of construction projects.</p>
+        <a href="read-more.html" class="read-more">Read More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Block Shop | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

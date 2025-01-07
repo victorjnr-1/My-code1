@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victory Blocks - Premium Quality Blocks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Container for centering the content */
+    .container {
+      width: 100%;
+      max-width: 1200px; /* Maximum width for large screens */
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: url('hero-image.jpg') no-repeat center center/cover;
+      padding: 120px 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+      background-color: #ff7f50;
+      border-bottom: 5px solid #ff6347;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    header p {
+      font-size: 1.6rem;
+      font-weight: 300;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta-btn {
+      background-color: #4CAF50; /* New button color */
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 15px 30px;
+      border-radius: 50px;
+      transition: background-color 0.3s, transform 0.3s ease;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover {
+      background-color: #45a049; /* Darker green on hover */
+      transform: translateY(-4px);
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 15px 0;
+      z-index: 100;
+      transition: background-color 0.3s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav.scrolled {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      list-style: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 20px;
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff6347;
+      transform: translateY(-2px);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: white;
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    /* Mobile Menu Toggle */
+    nav ul.show {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Block Manufacturing Process */
+    #process {
+      padding: 80px 20px;
+      background-color: #fff;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #process h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: #ff6347;
+    }
+
+    .process-step {
+      display: inline-block;
+      width: 30%;
+      margin: 20px;
+      background-color: #f0f0f0;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s, transform 0.3s ease;
+    }
+
+    .process-step:hover {
+      background-color: #ff6347;
+      color: white;
+      transform: translateY(-10px);
+    }
+
+    .process-step h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .process-step p {
+      font-size: 1.2rem;
+      color: #666;
+    }
+
+    /* Our Strengths */
+    #strengths {
+      padding: 80px 20px;
+      background-color: #ff7f50;
+      color: white;
+      text-align: center;
+      border-top: 5px solid #ff6347;
+    }
+
+    #strengths h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    .strength-item {
+      display: inline-block;
+      width: 30%;
+      margin: 20px;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      color: #333;
+      transition: background-color 0.3s, transform 0.3s ease;
+    }
+
+    .strength-item:hover {
+      background-color: #ff6347;
+      color: white;
+      transform: translateY(-10px);
+    }
+
+    .strength-item h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .strength-item p {
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    /* Testimonial */
+    #testimonial {
+      padding: 80px 20px;
+      background-color: #f7f7f7;
+      text-align: center;
+    }
+
+    #testimonial h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: #ff6347;
+    }
+
+    .testimonial-item {
+      display: inline-block;
+      width: 30%;
+      margin: 20px;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      background-color: #fff;
+      transition: background-color 0.3s, transform 0.3s ease;
+    }
+
+    .testimonial-item:hover {
+      background-color: #ff6347;
+      color: white;
+      transform: translateY(-10px);
+    }
+
+    .testimonial-item p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-item span {
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+
+      header p {
+        font-size: 1.2rem;
+      }
+
+      #process .process-step,
+      #strengths .strength-item,
+      #testimonial .testimonial-item {
+        width: 80%;
+        margin: 10px 0;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      nav ul li {
+        text-align: center;
+        margin: 15px 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <ul id="main-nav">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="shop.html" class="nav-link">Shop</a></li>
+        <li><a href="about-us.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header>
+    <h1>Welcome to Victory Blocks</h1>
+    <p>High-Quality Blocks for All Your Construction Needs</p>
+    <a href="shop.html" class="cta-btn">Shop Now</a>
+  </header>
+
+  <!-- Block Manufacturing Process -->
+  <section id="process">
+    <div class="container">
+      <h2>The Block Manufacturing Process</h2>
+      <div class="process-step">
+        <h3>Step 1: Material Selection</h3>
+        <p>We use only the best raw materials to produce the strongest and most durable blocks.</p>
+      </div>
+      <div class="process-step">
+        <h3>Step 2: Mixing and Molding</h3>
+        <p>Our advanced technology ensures precise mixing and molding for perfect blocks every time.</p>
+      </div>
+      <div class="process-step">
+        <h3>Step 3: Curing and Drying</h3>
+        <p>Blocks are cured and dried to perfection, ensuring maximum strength and reliability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Strengths -->
+  <section id="strengths">
+    <div class="container">
+      <h2>Why Choose Us?</h2>
+      <div class="strength-item">
+        <h3>Reliability</h3>
+        <p>Our blocks are built to last, ensuring your construction projects stand the test of time.</p>
+      </div>
+      <div class="strength-item">
+        <h3>Speed</h3>
+        <p>We understand the importance of timelines. Our efficient processes ensure fast delivery.</p>
+      </div>
+      <div class="strength-item">
+        <h3>Quality</h3>
+        <p>We uphold the highest industry standards to produce blocks that meet your specific needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section id="testimonial">
+    <div class="container">
+      <h2>What Our Clients Say</h2>
+      <div class="testimonial-item">
+        <p>"Block Shop delivered the best quality blocks we have ever used in our projects!"</p>
+        <span>- John Doe, Builder</span>
+      </div>
+      <div class="testimonial-item">
+        <p>"Amazing service! Quick delivery and the blocks were of excellent quality."</p>
+        <span>- Sarah Lee, Architect</span>
+      </div>
+      <div class="testimonial-item">
+        <p>"Highly recommended for all construction projects. Durable and reliable blocks."</p>
+        <span>- Mark Black, Contractor</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2021 Victory Blocks | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Change Navbar on Scroll
+    window.onscroll = function() {toggleNavbar()};
+    function toggleNavbar() {
+      const navbar = document.getElementById('navbar');
+      if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }
+
+    // Toggle Hamburger Menu
+    document.getElementById('hamburger').addEventListener('click', function() {
+      document.getElementById('main-nav').classList.toggle('show');
+    });
+  </script>
+
+</body>
+</html>
